@@ -1,0 +1,140 @@
+{
+        "layer": "top",
+        "position": "top",
+        "reload_style_on_change": true,
+        "modules-left": ["custom/notification","clock","custom/pacman","tray"],
+        "modules-center": ["hyprland/workspaces","wlr/taskbar"],
+        "modules-right": ["custom/playerctl", "hyprland/language", "group/expand","network"],
+
+
+        "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-scroll-up": "hyprctl dispatch workspace e-1",
+        "on-scroll-down": "hyprctl dispatch workspace e+1",
+        "format-icons": {
+            "active": "",
+            "default": "",
+            "empty": ""
+        },
+
+        "persistent-workspaces": {
+            "*": 5
+        }
+    },
+        "custom/notification": {
+            "tooltip": false,
+            "format": "",
+            "on-click": "swaync-client -t -sw",
+            "escape": true
+        },
+        "clock": {
+            "format": "{:%a %d %b  %H:%M}",
+            "interval": 1,   
+            "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+            "calendar": {
+                "format": {
+                    "today": "<span color='#fAfBfC'><b>{}</b></span>"
+                }
+            },
+            "actions": {
+                "on-click-right": "shift_down",
+                "on-click": "shift_up"
+            }
+        },
+        "network": {
+            "format-wifi": "",
+            "format-ethernet": "",
+            "format-disconnected": "",
+            "interval": 2,
+            "tooltip-format-disconnected": "Error",
+            "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+            "tooltip-format-ethernet": "{ifname} 🖧 ",
+            "on-click": "kitty nload"
+        },
+                 
+        "custom/pacman": {
+            "format": "󰅢 {}",
+            "interval": 1800,   
+            "exec": "checkupdates | wc -l",
+            "exec-if": "exit 0",
+            "on-click": "kitty sh -c 'yay -Syu; echo Done - Press enter to exit; read'; pkill -SIGRTMIN+8 waybar",
+            "signal": 8,
+            "tooltip": false,
+        },
+
+        "wlr/taskbar": {
+            "format": "{icon}", 
+            "icon-size": 16,
+            "tooltip-format": "{title}",
+            "on-click": "activate",
+            "on-click-middle": "close",
+            "rewrite": {
+                "Firefox Web Browser": "Firefox",
+                "Foot": "Terminal"
+            }
+        },
+
+        "custom/expand": {
+            "format": "",
+            "tooltip": false
+        },
+        "custom/endpoint":{
+            "format": "|",
+            "tooltip": false
+        },
+        "group/expand": {
+            "orientation": "horizontal",
+            "drawer": {
+                "transition-duration": 600,
+                "transition-to-left": true,
+                "click-to-reveal": true
+            },
+            "modules": ["custom/expand", "custom/colorpicker","cpu","memory","temperature","custom/endpoint"],
+        },
+        "custom/colorpicker": {
+            "format": "{}",
+            "return-type": "json",
+            "interval": "once",
+            "exec": "~/.config/waybar/scripts/colorpicker.sh -j",
+            "on-click": "~/.config/waybar/scripts/colorpicker.sh",
+            "signal": 1
+        },
+
+        "custom/playerctl": {
+            "format": "{icon} {text}",
+            "return-type": "json",
+            "max-length": 30,
+            "exec": "playerctl -a metadata --format '{\"text\": \"{{title}}\", \"tooltip\": \"{{artist}} - {{album}}\", \"class\": \"{{status}}\", \"alt\": \"{{status}}\"}' -F",
+            "on-click": "playerctl play-pause",
+            "on-click-right": "playerctl next",
+            "format-icons": {
+                "Playing": "<span color='#61afef'>  </span>",
+                "Paused": "<span color='#e06c75'>  </span>"
+            }
+        },
+
+        "hyprland/language": {
+            "format": "{}",
+            "format-en": "<span color='#61afef'>US</span>",
+            "format-ru": "<span color='#e06c75'>RU</span>",
+            "on-click": "hyprctl switchxkblayout all next"
+        },
+
+        "cpu": {
+            "format": "󰻠",
+            "tooltip": true
+        },
+        "memory": {
+            "format": ""
+        },
+        "temperature": {
+            "critical-threshold": 80,
+            "format": "",
+        },
+        "tray": {
+            "icon-size": 14,
+            "spacing": 10,
+            "show-passive-items": false
+        },
+} 
+
